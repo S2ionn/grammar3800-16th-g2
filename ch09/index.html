@@ -2597,5 +2597,47 @@ window.Board = {appSend: d=>send({type:"app", data:d}), get connected(){ return 
   setInterval(sync, 300); sync();
 })();
 </script>
+<script>
+/* 오른쪽 작은 목차: 파트 이름을 누르면 그 파트 첫 장으로 이동 (표지 제외 모든 장에 표시) */
+(()=>{
+  const st = document.createElement("style");
+  st.textContent = `.mtoc{position:absolute;right:6px;top:28px;width:64px;display:flex;flex-direction:column;gap:2px;z-index:4;font-family:Hyemin,"Malgun Gothic",sans-serif}
+.mtoc a{display:block;text-align:center;font-size:11px;line-height:var(--mh,14px);border-radius:8px;color:#8f93aa;background:rgba(255,255,255,.8);border:1px solid #e6dce2;cursor:pointer;text-decoration:none;white-space:nowrap;overflow:hidden}
+.mtoc a:hover{color:#ef4b50;border-color:#ef4b50}
+.mtoc a.on{background:#ef4b50;color:#fff;border-color:#ef4b50;font-weight:700}
+.mtoc form{display:flex;margin-top:4px}
+.mtoc input{width:100%;font:700 11px Hyemin,"Malgun Gothic",sans-serif;text-align:center;border:1px solid #e6dce2;border-radius:8px;padding:2px 0;color:#231f20;background:rgba(255,255,255,.9);outline:none}
+.mtoc input:focus{border-color:#ef4b50}
+.mtoc input.no{border-color:#ef4b50;background:#fff0f0}
+@media print{.mtoc{display:none!important}}`;
+  document.head.appendChild(st);
+  const secs = [...new Set(SS.map(x=>x.sec).filter(Boolean))];
+  const lab = s => s.startsWith("PSS ") ? s.slice(4) : s.includes("대비") ? "대비문제" : s;
+  const n = secs.length, mh = Math.max(10, Math.min(14, Math.floor(276/n) - 4));
+  slides.forEach((sl, i)=>{
+    const x = SS[i]; if(!x || !x.sec || x.sec === "표지" || x.raw || x.blank) return;
+    const nav = document.createElement("nav"); nav.className = "mtoc"; nav.style.setProperty("--mh", mh + "px");
+    nav.innerHTML = secs.map(s=>`<a data-sec="${s}"${s===x.sec?' class="on"':""} title="${s}">${lab(s)}</a>`).join("") +
+      `<form><input type="text" inputmode="numeric" placeholder="쪽 이동" title="교재 쪽 번호를 넣고 Enter"></form>`;
+    sl.appendChild(nav);
+  });
+  /* 교재 쪽 번호 → 슬라이드: 각 장 아래 쪽 번호(229 또는 229~230)로 찾음 */
+  const rng = slides.map(sl=>{ const t = (sl.querySelector(".bf b")||{}).textContent||""; const m = t.match(/\d+/g); return m ? [+m[0], +m[m.length-1]] : null; });
+  const findPage = p => { let i = rng.findIndex(r=>r && p>=r[0] && p<=r[1]); if(i<0) i = rng.findIndex(r=>r && r[0]>=p); return i; };
+  document.addEventListener("submit", e=>{
+    const f = e.target.closest(".mtoc form"); if(!f) return; e.preventDefault();
+    const inp = f.querySelector("input"), p = parseInt(inp.value, 10);
+    const i = isNaN(p) ? -1 : findPage(p);
+    if(i >= 0){ inp.value = ""; inp.blur(); go(i); } else { inp.classList.add("no"); setTimeout(()=>inp.classList.remove("no"), 900); }
+  }, true);
+  ["keydown","keyup","keypress"].forEach(t=>document.addEventListener(t, e=>{ if(e.target.closest && e.target.closest(".mtoc input")){ e.stopPropagation(); if(t==="keydown" && e.key==="Enter"){ e.preventDefault(); e.target.form.requestSubmit(); } } }, true));
+  ["pointerdown","mousedown","touchstart"].forEach(t=>document.addEventListener(t, e=>{ if(e.target.closest && e.target.closest(".mtoc")) e.stopPropagation(); }, true));
+  document.addEventListener("click", e=>{
+    const a = e.target.closest(".mtoc a"); if(!a) return;
+    e.preventDefault(); e.stopPropagation();
+    const i = SS.findIndex(x=>x.sec === a.dataset.sec); if(i >= 0) go(i);
+  }, true);
+})();
+</script>
 </body>
 </html>
