@@ -6,8 +6,10 @@
 |---|---|---|
 | 9장 | 분사 | [ch09/index.html](ch09/index.html) |
 | 10장 | 형용사 | [ch10/index.html](ch10/index.html) |
-| 11장 | 부사 | (준비 중) |
+| 11장 | 부사 | [ch11/index.html](ch11/index.html) |
 | 12장 | 가정법 | [ch12/index.html](ch12/index.html) |
+| 13장 | 비교구문 | (준비 중) |
+| 14장 | 관계사 | (준비 중) |
 
 ## 사용법
 - 다음/이전 장: → / ← 키, 스페이스, 아래 막대 버튼
