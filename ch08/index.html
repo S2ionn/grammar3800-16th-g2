@@ -1258,6 +1258,8 @@ addEventListener("keydown", e=>{
   else if(k==="f"||k==="F") fs();
 });
 fit();
+/* 손글씨 메모, [ 해설 ], [ Voca Tip ] 누르면 열고 닫기 */
+document.addEventListener("click", e=>{ if(e.target.closest(".kb")) return; const n = e.target.closest(".nq,.nqb"); if(n){ const o = n.classList.toggle("open"); if(n._kb) n._kb.classList.toggle("on", o); } });
 /* 다른 장에서 #p쪽번호로 열렸으면 엔진이 주소를 바꾸기 전에 읽어 둔다 */
 const HP0 = location.hash.match(/^#p(\d+)$/);
 go((parseInt(location.hash.slice(1))||1)-1);
