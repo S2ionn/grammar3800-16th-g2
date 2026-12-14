@@ -4,6 +4,12 @@
 
 | 장 | 내용 | 파일 |
 |---|---|---|
+| 1장 | 문장의 기초 | [ch01/index.html](ch01/index.html) |
+| 2장 | 시제 | [ch02/index.html](ch02/index.html) |
+| 3장 | 조동사 | [ch03/index.html](ch03/index.html) |
+| 4장 | 수동태 | [ch04/index.html](ch04/index.html) |
+| 6장 | 대명사 | [ch06/index.html](ch06/index.html) |
+| 7장 | 부정사 | [ch07/index.html](ch07/index.html) |
 | 8장 | 동명사 | [ch08/index.html](ch08/index.html) |
 | 9장 | 분사 | [ch09/index.html](ch09/index.html) |
 | 10장 | 형용사 | [ch10/index.html](ch10/index.html) |
@@ -18,7 +24,7 @@
 ## 사용법
 - 다음/이전 장: → / ← 키, 스페이스, 아래 막대 버튼
 - 빈칸·보기의 정답: 누르면 보임, 아래 막대 정답 버튼(또는 A 키)으로 한꺼번에
-- 우리말 해석: 문장 옆 K 버튼, 아래 막대 해석 버튼으로 한꺼번에
+- 우리말 해석: 문장 옆 K 버튼, K 키로 한꺼번에
 - 표지 표의 파트 이름을 누르면 그 파트로, 오른쪽 CH 탭을 누르면 표지로 이동
 - 오른쪽 작은 목차: 파트를 누르면 바로 이동, 아래 「쪽 이동」 칸에 교재 쪽 번호를 넣고 Enter
 - 판서(펜·형광펜·도형), 같이 쓰기 지원
