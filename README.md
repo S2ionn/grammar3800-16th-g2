@@ -4,6 +4,7 @@
 
 | 장 | 내용 | 파일 |
 |---|---|---|
+| 8장 | 동명사 | [ch08/index.html](ch08/index.html) |
 | 9장 | 분사 | [ch09/index.html](ch09/index.html) |
 | 10장 | 형용사 | [ch10/index.html](ch10/index.html) |
 | 11장 | 부사 | [ch11/index.html](ch11/index.html) |
