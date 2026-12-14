@@ -11,6 +11,8 @@
 | 13장 | 비교구문 | [ch13/index.html](ch13/index.html) |
 | 14장 | 관계사 | [ch14/index.html](ch14/index.html) |
 | 15장 | 접속사 | [ch15/index.html](ch15/index.html) |
+| 16장 | 전치사 | [ch16/index.html](ch16/index.html) |
+| 17장 | 일치, 도치, 화법과 속담 | [ch17/index.html](ch17/index.html) |
 
 ## 사용법
 - 다음/이전 장: → / ← 키, 스페이스, 아래 막대 버튼
