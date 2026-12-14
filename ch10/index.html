@@ -2908,6 +2908,8 @@ window.Board = {appSend: d=>send({type:"app", data:d}), get connected(){ return 
   function toggle(){ const q = qs(), all = q.length && q.every(x=>x.classList.contains("open")); q.forEach(x=>{ if(x.classList.contains("open")===all) x.click(); }); sync(); }
   btn.onclick = toggle;
   addEventListener("keydown", e=>{ if((e.key==="a"||e.key==="A") && !e.ctrlKey && !e.metaKey && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) toggle(); });
+  /* 해석 보이기/숨기기 (K, 한글 입력 상태에서도) */
+  addEventListener("keydown", e=>{ if((e.key==="k"||e.key==="K"||e.code==="KeyK") && !e.ctrlKey && !e.metaKey && !e.altKey && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) window.tg("hideKo"); });
   setInterval(sync, 300); sync();
 })();
 </script>
