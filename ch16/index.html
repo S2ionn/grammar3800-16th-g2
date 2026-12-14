@@ -538,6 +538,7 @@ body.hideKo .bk .kt{visibility:visible}
 body{text-decoration-skip-ink:none}
 u,.hx .xt u,.xw u,.qi .tx u,.mq u,.ab u,.tip u{text-underline-offset:.3em}
 </style>
+<style>#ui #koBtn{display:none!important}</style>
 </head>
 <body>
 <div id="stage"></div>
@@ -1667,6 +1668,8 @@ addEventListener("keydown", e=>{
   else if(k==="f"||k==="F") fs();
 });
 fit();
+/* 다른 장에서 #p쪽번호로 열렸으면 엔진이 주소를 바꾸기 전에 읽어 둔다 */
+const HP0 = location.hash.match(/^#p(\d+)$/);
 go((parseInt(location.hash.slice(1))||1)-1);
 splitPsg(); fitPsg(); fitKo(); fitRc(); placeEx(); document.fonts.ready.then(()=>{ fitPsg(); fitKo(); fitRc(); placeEx(); });
 </script>
@@ -3287,10 +3290,16 @@ window.Board = {appSend: d=>send({type:"app", data:d}), get connected(){ return 
   /* 교재 쪽 번호 → 슬라이드: 각 장 아래 쪽 번호(229 또는 229~230)로 찾음 */
   const rng = slides.map(sl=>{ const t = (sl.querySelector(".bf b")||{}).textContent||""; const m = t.match(/\d+/g); return m ? [+m[0], +m[m.length-1]] : null; });
   const findPage = p => { let i = rng.findIndex(r=>r && p>=r[0] && p<=r[1]); if(i<0) i = rng.findIndex(r=>r && r[0]>=p); return i; };
+  /* 장별 교재 쪽 범위 [장, 첫 쪽(장 표지), 끝 쪽]: 새 장을 만들면 모든 장에 한 줄씩 더함 */
+  const CHS = [[9,221,240],[10,241,264],[11,265,290],[12,291,304],[13,305,334],[14,335,354],[15,355,380],[16,381,422],[17,423,440]];
+  const me = +((location.pathname.match(/ch(\d+)\/?(index\.html)?$/)||[])[1]||16), chOf = p => CHS.find(x=>p>=x[1] && p<=x[2]);
+  if(HP0 && (chOf(+HP0[1])||[])[0] === me){ const i = findPage(+HP0[1]); if(i >= 0) go(i); }
   document.addEventListener("submit", e=>{
     const f = e.target.closest(".mtoc form"); if(!f) return; e.preventDefault();
     const inp = f.querySelector("input"), p = parseInt(inp.value, 10);
-    const i = isNaN(p) ? -1 : findPage(p);
+    const c = isNaN(p) ? null : chOf(p);
+    if(c && c[0] !== me){ location.href = "../ch" + String(c[0]).padStart(2, "0") + "/#p" + p; return; }
+    const i = c ? findPage(p) : -1;
     if(i >= 0){ inp.value = ""; inp.blur(); go(i); } else { inp.classList.add("no"); setTimeout(()=>inp.classList.remove("no"), 900); }
   }, true);
   ["keydown","keyup","keypress"].forEach(t=>document.addEventListener(t, e=>{ if(e.target.closest && e.target.closest(".mtoc input")){ e.stopPropagation(); if(t==="keydown" && e.key==="Enter"){ e.preventDefault(); e.target.form.requestSubmit(); } } }, true));
