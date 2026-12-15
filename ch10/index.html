@@ -1221,6 +1221,9 @@ function fitAll(){
 }
 (document.fonts ? document.fonts.ready : Promise.resolve()).then(()=>setTimeout(fitAll, 0));
 addEventListener("load", ()=>setTimeout(fitAll, 50));
+/* 해석을 한꺼번에 열고 닫으면(K 키) 열린 해석까지 넣어 글씨를 다시 맞춤 */
+new MutationObserver(()=>{ const h = document.body.classList.contains("hideKo"); if(h===fitAll._ko) return; fitAll._ko = h; setTimeout(fitAll, 0); }).observe(document.body, {attributes:true, attributeFilter:["class"]});
+fitAll._ko = true;
 /* 표지 표 파트 이름을 누르면 그 파트 첫 장으로, 오른쪽 CH 탭을 누르면 표지로 */
 const TOC = [null, "PSS 1", "PSS 2", "PSS 3", "PSS 4", "PSS 5-1", "PSS 5-1", "PSS 5-2", "PSS 5-3", "PSS 5-4", "PSS 6-1", "PSS 6-1", "PSS 6-2", "PSS 6-3", "중간·기말고사 대비문제"];
 setTimeout(()=>{
