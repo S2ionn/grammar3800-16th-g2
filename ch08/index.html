@@ -2886,7 +2886,7 @@ window.Board = {appSend: d=>send({type:"app", data:d}), get connected(){ return 
   const rng = slides.map(sl=>{ const t = (sl.querySelector(".bf b")||{}).textContent||""; const m = t.match(/\d+/g); return m ? [+m[0], +m[m.length-1]] : null; });
   const findPage = p => { let i = rng.findIndex(r=>r && p>=r[0] && p<=r[1]); if(i<0) i = rng.findIndex(r=>r && r[0]>=p); return i; };
   /* 장별 교재 쪽 범위 [장, 첫 쪽(장 표지), 끝 쪽]: 새 장을 만들면 모든 장에 한 줄씩 더함 */
-  const CHS = [[1,5,34],[2,35,70],[3,71,94],[4,95,114],[6,145,176],[7,177,202],[8,203,220],[9,221,240],[10,241,264],[11,265,290],[12,291,304],[13,305,334],[14,335,354],[15,355,380],[16,381,422],[17,423,440]];
+  const CHS = [[1,5,34],[2,35,70],[3,71,94],[4,95,114],[5,115,144],[6,145,176],[7,177,202],[8,203,220],[9,221,240],[10,241,264],[11,265,290],[12,291,304],[13,305,334],[14,335,354],[15,355,380],[16,381,422],[17,423,440]];
   const me = +((location.pathname.match(/ch(\d+)\/?(index\.html)?$/)||[])[1]||8), chOf = p => CHS.find(x=>p>=x[1] && p<=x[2]);
   if(HP0 && (chOf(+HP0[1])||[])[0] === me){ const i = findPage(+HP0[1]); if(i >= 0) go(i); }
   document.addEventListener("submit", e=>{
