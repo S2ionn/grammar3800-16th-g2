@@ -1019,6 +1019,29 @@ function fitAll(){
 }
 (document.fonts ? document.fonts.ready : Promise.resolve()).then(()=>setTimeout(fitAll, 0));
 addEventListener("load", ()=>setTimeout(fitAll, 50));
+/* 표지: 목차 표가 아래로 잘리면 표를 줄이고, 장 제목이 표에 가리면 제목 글씨를 줄임 */
+function fitCover(){
+  const s = slides[0]; if(!s || !s.classList.contains("ccv")) return;
+  const was = s.classList.contains("on"); s.classList.add("on");
+  const t = s.querySelector("table"), h = s.querySelector(".ch2");
+  if(t){ t.style.zoom = ""; const sr = s.getBoundingClientRect(), tr = t.getBoundingClientRect(), room = sr.bottom - sr.height*0.04 - tr.top;
+    if(tr.height > room) t.style.zoom = (room / tr.height).toFixed(3); }
+  if(t && h){ h.style.fontSize = h.style.whiteSpace = h.style.maxWidth = h.style.lineHeight = ""; const rg = document.createRange(); rg.selectNodeContents(h);
+    const k = s.offsetWidth / s.getBoundingClientRect().width, lim = t.getBoundingClientRect().left - s.getBoundingClientRect().width*0.015;
+    const ed = s.querySelector(".ed"); if(ed) ed.style.marginTop = ed.style.top = "";
+    if(rg.getBoundingClientRect().right > lim){
+      const h0 = h.getBoundingClientRect().height, ed0 = ed ? ed.getBoundingClientRect().top : 0;
+      h.style.whiteSpace = "normal"; h.style.lineHeight = "1.15"; h.style.maxWidth = ((lim - h.getBoundingClientRect().left) * k) + "px";
+      let fs = parseFloat(getComputedStyle(h).fontSize); const lines = () => Math.round(h.getBoundingClientRect().height / (fs * 1.15 / k));
+      while(lines() > 2 && fs > 36){ fs -= 2; h.style.fontSize = fs + "px"; }
+      if(ed){ const d = (h.getBoundingClientRect().bottom - ed0) * k + 16; if(d > 0){ const cs = getComputedStyle(ed); if(cs.position === "absolute") ed.style.top = (parseFloat(cs.top) + d) + "px"; else ed.style.marginTop = (parseFloat(cs.marginTop) + d) + "px"; } }
+    }
+    let fs = parseFloat(getComputedStyle(h).fontSize);
+    while(rg.getBoundingClientRect().right > lim && fs > 28){ fs -= 2; h.style.fontSize = fs + "px"; } }
+  if(!was) s.classList.remove("on");
+}
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(()=>setTimeout(fitCover, 60));
+addEventListener("load", ()=>setTimeout(fitCover, 120));
 /* 해석을 한꺼번에 열고 닫으면(K 키) 열린 해석까지 넣어 글씨를 다시 맞춤 */
 new MutationObserver(()=>{ const h = document.body.classList.contains("hideKo"); if(h===fitAll._ko) return; fitAll._ko = h; setTimeout(fitAll, 0); }).observe(document.body, {attributes:true, attributeFilter:["class"]});
 fitAll._ko = true;
